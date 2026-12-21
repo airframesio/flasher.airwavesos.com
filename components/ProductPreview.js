@@ -6,8 +6,8 @@ const SCREENS = [
   {
     id: 'image',
     label: 'Image',
-    title: 'Pick the right Airwaves OS image',
-    note: 'Search boards, channels, versions, and local files from one catalog.',
+    title: 'Choose a release or local file',
+    note: 'Browse by board and version or open your own disk image.',
     img: {
       dark: '/screenshots/choose-image.png',
       light: '/screenshots/light/choose-image.png',
@@ -26,7 +26,7 @@ const SCREENS = [
   {
     id: 'customize',
     label: 'Customize',
-    title: 'Preload first boot settings',
+    title: 'Set up Airwaves OS first boot',
     note: 'Hostname, Wi-Fi, SSH keys, timezone, and update channel can be written up front.',
     img: {
       dark: '/screenshots/customize.png',
@@ -36,8 +36,8 @@ const SCREENS = [
   {
     id: 'write',
     label: 'Write',
-    title: 'Write and verify in one pass',
-    note: 'Download, decompress, flash, read back, verify, configure, and eject.',
+    title: 'Check, write and verify',
+    note: 'Check expanded size before erasing and verify the drive after writing.',
     img: {
       dark: '/screenshots/writing.png',
       light: '/screenshots/light/writing.png',
