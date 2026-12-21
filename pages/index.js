@@ -60,7 +60,7 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  ['Choose your board', 'Choose the receiver you will boot, such as a Raspberry Pi 3, 4 or 5, or an x86 UEFI mini PC.'],
+  ['Choose your board', 'Choose the receiver you will boot, such as a Raspberry Pi 3 or 4, or an x86 UEFI mini PC. The Rpi4b image does not support Pi 5.'],
   ['Pick an image', 'Start with stable. Only releases with an image for your board appear. You can also use a local image.'],
   ['Check the drive', 'Back up your files. Flashing erases the entire target. Check the name and capacity of the SD card or USB drive.'],
   ['Set up first boot', 'Optionally add Wi-Fi, hostname, time zone and SSH public keys before you write.'],
