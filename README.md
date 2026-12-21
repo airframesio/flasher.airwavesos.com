@@ -10,7 +10,7 @@ links to the Airwaves Flasher release page.
 ## What This Site Does
 
 - Explains the Airwaves Flasher install workflow.
-- Links users to the latest macOS, Windows, and Linux releases.
+- Lists uploaded macOS, Windows and Linux packages from the newest public stable release.
 - Shows native app screenshots without browser framing.
 - Points technical users to the Flasher source and Airwaves OS image releases.
 - Tracks navigation and CTA events through Google Analytics.
@@ -108,14 +108,10 @@ Most page content is data-driven inside `pages/index.js`:
 - `STATS` controls the four highlight cells below the hero.
 - `FEATURES` controls the feature grid.
 - `STEPS` controls the workflow section.
-- `DOWNLOADS` controls platform download cards.
+- `RESOURCES` supplies the always-visible guide, OS images and source cards.
 - `LINKS` controls the source/resource links.
 
-The release CTA currently points to:
-
-```text
-https://github.com/airframesio/airwaves-flasher/releases/latest
-```
+The static page checks public release metadata in the browser. Only uploaded desktop packages from the selected stable release are shown. When GitHub is unavailable or no release exists, the installation guide, board images, source and release index remain available. Run `node --test tests/releases.test.mjs` to check filtering.
 
 Update screenshots in `public/screenshots/` and `public/screenshots/light/`, then
 keep the filenames aligned with `components/ProductPreview.js`. The preview

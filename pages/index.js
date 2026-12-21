@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import Head from 'next/head';
 import Image from 'next/image';
 import SiteNav from '../components/SiteNav';
@@ -5,10 +6,10 @@ import SiteFooter from '../components/SiteFooter';
 import ProductPreview from '../components/ProductPreview';
 import { event } from '../lib/gtag';
 import { useReveal } from '../lib/useFx';
+import { installers, RELEASE_API, RELEASES, SOURCE } from '../lib/releases.mjs';
 
-const RELEASES = 'https://github.com/airframesio/airwaves-flasher/releases/latest';
-const SOURCE = 'https://github.com/airframesio/airwaves-flasher';
-const AIRWAVES_OS = 'https://github.com/airframesio/airwaves-os';
+const AIRWAVES_OS = 'https://github.com/airframesio/airwaves-os/releases';
+const GUIDE = 'https://docs.airframes.io/docs/aros/download/';
 const SITE_URL = 'https://flasher.airwavesos.com';
 const SOCIAL_IMAGE = `${SITE_URL}/airwaves-flasher-social.png`;
 
@@ -16,7 +17,7 @@ const STATS = [
   ['Catalog', 'Airwaves OS images and supported boards'],
   ['Verify', 'Download hash and read-back checks'],
   ['Configure', 'AWCFG first-boot settings'],
-  ['Desktop', 'macOS, Windows, and Linux installers'],
+  ['Desktop', 'macOS, Windows and Linux'],
 ];
 
 const FEATURES = [
@@ -24,7 +25,7 @@ const FEATURES = [
     n: '01',
     name: 'Airwaves image catalog',
     desc: 'Browse Airwaves OS images by board, channel, version, release notes, and local files. Published images surface first, with the full Armbian board list still searchable.',
-    signal: 'catalog.json + GitHub fallback',
+    signal: 'Board and release channel',
   },
   {
     n: '02',
@@ -59,31 +60,34 @@ const FEATURES = [
 ];
 
 const STEPS = [
-  ['Install the app', 'Download Airwaves Flasher for your desktop OS and launch it.'],
-  ['Pick a board', 'Choose Raspberry Pi, x86, Rock 5B, Orange Pi 5, or another supported board from the catalog.'],
-  ['Choose an image', 'Select stable, beta, dev, or a local Airwaves OS image file.'],
-  ['Select storage', 'Insert an SD card or USB drive; the app keeps normal system disks out of the target list.'],
-  ['Flash and verify', 'The flasher writes the image, verifies the device, adds first-boot config, and ejects when done.'],
+  ['Choose your board', 'Choose the receiver you will boot, such as a Raspberry Pi 3, 4 or 5, or an x86 UEFI mini PC.'],
+  ['Pick an image', 'Start with stable. Only releases with an image for your board appear. You can also use a local image.'],
+  ['Check the drive', 'Back up your files. Flashing erases the entire target. Check the name and capacity of the SD card or USB drive.'],
+  ['Set up first boot', 'Optionally add Wi-Fi, hostname, time zone and SSH public keys before you write.'],
+  ['Write and verify', 'Keep verification on. Once the write and read-back finish, eject the drive and boot your receiver.'],
 ];
 
-const DOWNLOADS = [
+const RESOURCES = [
   {
-    platform: 'macOS',
-    kind: '.dmg for Apple Silicon and Intel',
-    detail: 'Tauri desktop app with the native elevated helper path.',
-    href: RELEASES,
+    platform: 'Installation guide',
+    kind: 'Step by step',
+    detail: 'Choose a board image, check its SHA-256 and write it with another imager.',
+    href: GUIDE,
+    action: 'Read the guide',
   },
   {
-    platform: 'Windows',
-    kind: '.msi / .exe installer',
-    detail: 'UAC elevation is used only when the selected device is written.',
-    href: RELEASES,
+    platform: 'Airwaves OS images',
+    kind: 'SD card or USB',
+    detail: 'Look for a matching .img.xz and .sha256 under Assets. Some releases contain only updates.',
+    href: AIRWAVES_OS,
+    action: 'Browse images',
   },
   {
-    platform: 'Linux',
-    kind: 'AppImage and packages',
-    detail: 'Uses pkexec, sudo, or doas depending on the system.',
-    href: RELEASES,
+    platform: 'Build from source',
+    kind: 'For developers',
+    detail: 'Get the desktop app source, prerequisites and build commands for your computer.',
+    href: SOURCE + '#develop',
+    action: 'Build Flasher',
   },
 ];
 
@@ -107,6 +111,36 @@ const LINKS = [
 
 export default function Home() {
   useReveal();
+  const [packages, setPackages] = useState([]);
+  const [status, setStatus] = useState('Check GitHub for published installers or follow the manual installation guide.');
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    let active = true;
+    async function checkReleases() {
+      try {
+        const response = await fetch(RELEASE_API, { signal: controller.signal });
+        if (!response.ok) throw new Error('Release lookup failed');
+        const available = installers(await response.json());
+        if (!active) return;
+        setPackages(available);
+        setStatus(available.length
+          ? 'Choose the installer for the computer you’re using to write the card. If your platform is missing, follow the manual guide below.'
+          : 'No stable desktop installers are available yet. You can install Airwaves OS today with the manual guide below.');
+      } catch {
+        if (active) setStatus('Couldn’t check for installers. Open GitHub releases to check directly, or use the manual guide below.');
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    checkReleases();
+    return () => {
+      active = false;
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
 
   const track = (action, label, category = 'cta') => () =>
     event({ action, category, label, value: 1 });
@@ -117,7 +151,7 @@ export default function Home() {
         <title>Airwaves Flasher - Get Airwaves OS onto your device</title>
         <meta
           name="description"
-          content="Download Airwaves Flasher, the open-source desktop app for writing, verifying, and first-boot configuring Airwaves OS images."
+          content="Find Airwaves Flasher desktop installers, board images and a step-by-step guide to writing Airwaves OS to an SD card or USB drive."
         />
         <meta property="og:title" content="Airwaves Flasher" />
         <meta
@@ -149,22 +183,21 @@ export default function Home() {
               </p>
               <h1 className="hero__title">Airwaves Flasher</h1>
               <p className="hero__sub">
-                A focused imager for getting Airwaves OS onto SD cards and USB drives.
-                Pick a board, choose an image, select storage, and write a verified
-                device with first-boot settings already in place.
+                Write Airwaves OS to an SD card or USB drive. Choose your board,
+                set up Wi-Fi and verify the card before you boot your receiver.
               </p>
               <div className="hero__cta">
                 <a className="btn btn--primary" href="#download" onClick={track('download_click', 'hero')}>
-                  Download latest <span className="btn__arrow" aria-hidden="true">&rarr;</span>
+                  Installation options <span className="btn__arrow" aria-hidden="true">&rarr;</span>
                 </a>
                 <a
                   className="btn btn--ghost"
-                  href={SOURCE}
+                  href={GUIDE}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={track('source_click', 'hero', 'outbound_link')}
+                  onClick={track('guide_click', 'hero', 'outbound_link')}
                 >
-                  View source
+                  Read the guide
                 </a>
               </div>
               <div className="hero__platforms mono" aria-label="Supported desktop platforms">
@@ -248,12 +281,12 @@ export default function Home() {
               </p>
               <a
                 className="btn btn--primary"
-                href={RELEASES}
+                href={GUIDE}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={track('releases_click', 'workflow', 'outbound_link')}
+                onClick={track('guide_click', 'workflow', 'outbound_link')}
               >
-                Open releases <span className="btn__arrow" aria-hidden="true">&rarr;</span>
+                Installation guide <span className="btn__arrow" aria-hidden="true">&rarr;</span>
               </a>
             </div>
 
@@ -272,53 +305,44 @@ export default function Home() {
         <section className="download section" id="download">
           <div className="container">
             <header className="section__head download__head" data-reveal>
-              <p className="section__ch mono">Download</p>
+              <p className="section__ch mono">Install</p>
               <h2 className="section__title">
-                Get Airwaves Flasher for your <em>desktop</em>.
+                Get started with <em>Airwaves OS</em>.
               </h2>
-              <p className="section__lede">
-                Native installers are produced from the Tauri release workflow for
-                macOS, Windows, and Linux. The same release page also carries source
-                archives for reproducible builds.
-              </p>
+              <p className="section__lede" role="status">{status}</p>
             </header>
 
             <div className="download__grid">
-              {DOWNLOADS.map((item, i) => (
+              {[...packages, ...RESOURCES].map((item) => (
                 <a
-                  key={item.platform}
+                  key={item.href}
                   className="download-card"
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-reveal
-                  style={{ '--d': `${i * 80}ms` }}
-                  onClick={track('download_platform', item.platform.toLowerCase(), 'outbound_link')}
+                  onClick={track(item.href.startsWith(RELEASES) ? 'download_platform' : 'install_resource', item.platform, 'outbound_link')}
                 >
                   <span className="download-card__platform">{item.platform}</span>
                   <span className="download-card__kind mono">{item.kind}</span>
                   <span className="download-card__detail">{item.detail}</span>
-                  <span className="download-card__action mono">View latest release</span>
+                  <span className="download-card__action mono">{item.action} ↗</span>
                 </a>
               ))}
             </div>
 
             <aside className="download__note" data-reveal>
               <div>
-                <span className="download__noteLabel mono">Need an OS image?</span>
-                <p>
-                  Airwaves Flasher can fetch the published catalog automatically and can
-                  fall back to Airwaves OS GitHub releases when the catalog is unavailable.
-                </p>
+                <span className="download__noteLabel mono">Flasher releases</span>
+                <p>Find desktop release notes and check for new builds on GitHub.</p>
               </div>
               <a
                 className="btn btn--ghost"
-                href={AIRWAVES_OS}
+                href={RELEASES}
                 target="_blank"
                 rel="noopener noreferrer"
-                onClick={track('os_images_click', 'download', 'outbound_link')}
+                onClick={track('releases_click', 'download', 'outbound_link')}
               >
-                Airwaves OS images
+                GitHub releases
               </a>
             </aside>
           </div>

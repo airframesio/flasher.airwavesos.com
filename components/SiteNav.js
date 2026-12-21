@@ -8,7 +8,7 @@ const LINKS = [
   ['#preview', 'Preview'],
   ['#features', 'Features'],
   ['#workflow', 'Workflow'],
-  ['#download', 'Download'],
+  ['#download', 'Install'],
   ['#source', 'Source'],
 ];
 
@@ -129,7 +129,7 @@ export default function SiteNav() {
             <ThemeIcon />
           </button>
           <a className="btn btn--small" href="#download" onClick={() => nav('download_cta')}>
-            Download
+            Install
           </a>
         </div>
 

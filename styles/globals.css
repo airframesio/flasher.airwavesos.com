@@ -880,6 +880,7 @@ html[data-theme='light'] .nav__theme .icon-moon {
 }
 
 .download-card__detail {
+  overflow-wrap: anywhere;
   color: var(--cream-dim);
 }
 

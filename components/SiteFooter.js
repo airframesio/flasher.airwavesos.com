@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import { event } from '../lib/gtag';
 
 export default function SiteFooter() {
@@ -15,7 +14,7 @@ export default function SiteFooter() {
             <span>Airwaves Flasher</span>
           </div>
           <p className="mono">Flash, verify, boot.</p>
-          <p className="footer__fineMono mono">AIRWAVES OS INSTALLER / ALL PLATFORMS</p>
+          <p className="footer__fineMono mono">AIRWAVES OS / SD + USB</p>
         </div>
 
         <nav className="footer__col" aria-label="Product">
@@ -23,15 +22,15 @@ export default function SiteFooter() {
           <a href="#preview" onClick={track('preview')}>Preview</a>
           <a href="#features" onClick={track('features')}>Features</a>
           <a href="#workflow" onClick={track('workflow')}>Workflow</a>
-          <a href="#download" onClick={track('download')}>Download</a>
+          <a href="#download" onClick={track('download')}>Install</a>
         </nav>
 
         <nav className="footer__col" aria-label="Resources">
           <h4 className="mono">Resources</h4>
           <a href="https://www.airwavesos.com" target="_blank" rel="noopener noreferrer" onClick={track('airwaves_os', 'outbound_link')}>Airwaves OS</a>
-          <a href="https://github.com/airframesio/airwaves-flasher/releases/latest" target="_blank" rel="noopener noreferrer" onClick={track('releases', 'outbound_link')}>Releases</a>
+          <a href="https://github.com/airframesio/airwaves-flasher/releases" target="_blank" rel="noopener noreferrer" onClick={track('releases', 'outbound_link')}>Releases</a>
           <a href="https://github.com/airframesio/airwaves-flasher" target="_blank" rel="noopener noreferrer" onClick={track('source', 'outbound_link')}>Source</a>
-          <a href="https://github.com/airframesio/airwaves-os" target="_blank" rel="noopener noreferrer" onClick={track('airwaves_os_repo', 'outbound_link')}>OS images</a>
+          <a href="https://github.com/airframesio/airwaves-os/releases" target="_blank" rel="noopener noreferrer" onClick={track('airwaves_os_repo', 'outbound_link')}>OS images</a>
         </nav>
 
         <nav className="footer__col" aria-label="Connect">
