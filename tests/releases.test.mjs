@@ -40,3 +40,17 @@ test('show only uploaded packages on the selected release', () => {
   assert.deepEqual(list.map(i => i.href), stable.assets.map(a => a.browser_download_url));
   assert.deepEqual(list.map(i => i.platform), ['macOS', 'macOS', 'Windows', 'Windows', 'Linux', 'Linux', 'Linux']);
 });
+
+test('identify the host architecture and show only complete SHA-256 digests', () => {
+  const files = [
+    {...asset('Flasher_0.2.0_aarch64.dmg'), digest: 'sha256:' + 'a'.repeat(64)},
+    {...asset('Flasher_0.2.0_x64.dmg'), digest: 'sha256:abc'},
+    asset('Flasher_0.2.0_x64-setup.exe'),
+    asset('Flasher-0.2.0-1.x86_64.rpm'),
+    asset('Flasher_0.2.0_amd64.deb'),
+  ];
+  const packages = installers({ ...stable, assets: files });
+  assert.deepEqual(packages.map(p => p.kind), ['v1 · Apple silicon', 'v1 · Intel', 'v1 · x86-64', 'v1 · x86-64', 'v1 · x86-64']);
+  assert.equal(packages[0].checksum, 'a'.repeat(64));
+  assert(packages.slice(1).every(p => p.checksum === null));
+});
