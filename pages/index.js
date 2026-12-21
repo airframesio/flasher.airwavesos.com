@@ -14,7 +14,7 @@ const SITE_URL = 'https://flasher.airwavesos.com';
 const SOCIAL_IMAGE = `${SITE_URL}/airwaves-flasher-social.png`;
 
 const STATS = [
-  ['Catalog', 'Airwaves OS images and supported boards'],
+  ['Images', 'Airwaves OS releases and local files'],
   ['Verify', 'Download hash and read-back checks'],
   ['Configure', 'AWCFG first-boot settings'],
   ['Desktop', 'macOS, Windows and Linux'],
@@ -24,25 +24,25 @@ const FEATURES = [
   {
     n: '01',
     name: 'Airwaves image catalog',
-    desc: 'Browse Airwaves OS images by board, channel, version, release notes, and local files. Published images surface first, with the full Armbian board list still searchable.',
+    desc: 'Select your board to see available releases. Start with the latest stable image or choose a specific version. Releases that only update an existing installation stay out of the list.',
     signal: 'Board and release channel',
   },
   {
     n: '02',
-    name: 'Verified flashing',
-    desc: 'The pipeline downloads, decompresses, writes, flushes, and reads back the image so a bad card or corrupted transfer fails visibly.',
+    name: 'Image and drive checks',
+    desc: 'Flasher checks the expanded size before erasing the drive. With verification enabled, it reads the drive back and compares the result with the image.',
     signal: 'download hash + read-back hash',
   },
   {
     n: '03',
-    name: 'Storage guardrails',
-    desc: 'The UI lists removable targets, hides system disks, and the elevated writer re-checks the selected device before touching it.',
+    name: 'Confirm the destination',
+    desc: 'Review the drive name and capacity before you confirm. The writer checks again in case the drive changed while the image was downloading.',
     signal: 'safe target selection',
   },
   {
     n: '04',
-    name: 'First boot preconfig',
-    desc: 'Write hostname, Wi-Fi, timezone, SSH keys, and update channel into the AWCFG partition before the Airwaves OS device ever boots.',
+    name: 'Airwaves OS first boot',
+    desc: 'Set a hostname, Wi-Fi, time zone, SSH keys and update channel before your receiver boots. Other images skip this step.',
     signal: 'airwaves-install.json',
   },
   {
@@ -53,18 +53,18 @@ const FEATURES = [
   },
   {
     n: '06',
-    name: 'Fast re-flashes',
-    desc: 'Downloads can be cached for repeated installs, while local images remain available for lab builds, test releases, and offline desks.',
-    signal: 'configurable cache',
+    name: 'Custom and offline images',
+    desc: 'Choose an IMG, RAW or ISO from your computer. Flasher reads XZ, GZ, ZST and ZIP files directly. A ZIP must contain a single disk image.',
+    signal: 'Optional file SHA-256',
   },
 ];
 
 const STEPS = [
-  ['Choose your board', 'Choose the receiver you will boot, such as a Raspberry Pi 3 or 4, or an x86 UEFI mini PC. The Rpi4b image does not support Pi 5.'],
-  ['Pick an image', 'Start with stable. Only releases with an image for your board appear. You can also use a local image.'],
+  ['Choose a source', 'Select Airwaves OS releases to find an image by board. Choose Custom image for a local file, even when you’re offline.'],
+  ['Check the image', 'For Airwaves OS, start with stable and choose your exact board. The Rpi4b build supports Pi 3 and 4 only. For a local file, paste the publisher’s SHA-256 if available.'],
   ['Check the drive', 'Back up your files. Flashing erases the entire target. Check the name and capacity of the SD card or USB drive.'],
-  ['Set up first boot', 'Optionally add Wi-Fi, hostname, time zone and SSH public keys before you write.'],
-  ['Write and verify', 'Keep verification on. Once the write and read-back finish, eject the drive and boot your receiver.'],
+  ['Set up first boot', 'Set up Wi-Fi and SSH for Airwaves OS, or review your custom image. Keep Airwaves OS settings off for other operating systems.'],
+  ['Write and verify', 'Keep verification on. After read-back, eject the drive and follow the boot instructions for your image.'],
 ];
 
 const RESOURCES = [
@@ -149,7 +149,7 @@ export default function Home() {
         <title>Airwaves Flasher - Get Airwaves OS onto your device</title>
         <meta
           name="description"
-          content="Find Airwaves Flasher desktop installers, board images and a step-by-step guide to writing Airwaves OS to an SD card or USB drive."
+          content="Write an Airwaves OS release or a local IMG, RAW or ISO to an SD card or USB drive. Check the image, verify the write and configure Airwaves OS first boot."
         />
         <meta property="og:title" content="Airwaves Flasher" />
         <meta
@@ -177,12 +177,11 @@ export default function Home() {
           <div className="hero__grid container">
             <div className="hero__copy" data-reveal>
               <p className="hero__chip mono">
-                <span className="dot dot--live" /> Open-source desktop installer for Airwaves OS
+                <span className="dot dot--live" /> Open-source desktop image writer
               </p>
               <h1 className="hero__title">Airwaves Flasher</h1>
               <p className="hero__sub">
-                Write Airwaves OS to an SD card or USB drive. Choose your board,
-                set up Wi-Fi and verify the card before you boot your receiver.
+                Flash an Airwaves OS release or your own disk image to an SD card or USB drive. Check the result before you boot.
               </p>
               <div className="hero__cta">
                 <a className="btn btn--primary" href="#download" onClick={track('download_click', 'hero')}>
@@ -225,12 +224,10 @@ export default function Home() {
             <header className="section__head" data-reveal>
               <p className="section__ch mono">Preview</p>
               <h2 className="section__title">
-                A direct path from image choice to verified media.
+                From image to SD card or USB drive.
               </h2>
               <p className="section__lede">
-                The app keeps the same guided flow people expect from modern imager
-                tools, then adds the Airwaves catalog, safer target selection,
-                verification, and first-boot configuration.
+                Choose a release by board, or open a file on your computer. Check the destination and let Flasher verify the write.
               </p>
             </header>
             <div data-reveal style={{ '--d': '90ms' }}>
@@ -244,11 +241,10 @@ export default function Home() {
             <header className="section__head" data-reveal>
               <p className="section__ch mono">Built for Airwaves OS</p>
               <h2 className="section__title">
-                More than a generic image writer.
+                Prepare a receiver or write a custom image.
               </h2>
               <p className="section__lede">
-                The app knows the Airwaves release flow, the board catalog, and the
-                first-boot file Airwaves OS applies when the device starts.
+                Airwaves OS images can include your first-boot settings. Other disk images are written as supplied.
               </p>
             </header>
 
@@ -270,12 +266,10 @@ export default function Home() {
             <div className="workflow__copy" data-reveal>
               <p className="section__ch mono">Workflow</p>
               <h2 className="section__title">
-                Five steps to first boot.
+                Five steps to a verified drive.
               </h2>
               <p className="section__lede">
-                No decompression commands, checksum juggling, or manual first-boot
-                partition edits. The app handles the repetitive install work and
-                leaves you with a configured Airwaves OS device.
+                Keep the original file on your computer. Flasher checks the image and writes it directly to your chosen drive.
               </p>
               <a
                 className="btn btn--primary"
