@@ -4,6 +4,7 @@ import Image from 'next/image';
 import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
 import ProductPreview from '../components/ProductPreview';
+import { guides } from '../lib/guides.mjs';
 import { event } from '../lib/gtag';
 import { useReveal } from '../lib/useFx';
 import { latestInstallers, RELEASES, SOURCE } from '../lib/releases.mjs';
@@ -15,7 +16,7 @@ const SOCIAL_IMAGE = `${SITE_URL}/airwaves-flasher-social.png`;
 
 const STATS = [
   ['Images', 'Airwaves OS releases and local files'],
-  ['Verify', 'Download hash and read-back checks'],
+  ['Verify', 'Signed releases and read-back checks'],
   ['Configure', 'AWCFG first-boot settings'],
   ['Desktop', 'macOS, Windows and Linux'],
 ];
@@ -24,13 +25,13 @@ const FEATURES = [
   {
     n: '01',
     name: 'Airwaves image catalog',
-    desc: 'Select your board to see available releases. Start with the latest stable image or choose a specific version. Releases that only update an existing installation stay out of the list.',
+    desc: 'Choose a board and version, or build a Live USB to try Airwaves OS on an x86 UEFI PC. Flasher checks signed release checksums before writing.',
     signal: 'Board and release channel',
   },
   {
     n: '02',
     name: 'Image and drive checks',
-    desc: 'Flasher checks the expanded size before erasing the drive. With verification enabled, it reads the drive back and compares the result with the image.',
+    desc: 'Resume interrupted downloads when caching and the server allow it. Flasher checks the expanded size before erasing and can read the drive back to verify the write.',
     signal: 'download hash + read-back hash',
   },
   {
@@ -42,14 +43,14 @@ const FEATURES = [
   {
     n: '04',
     name: 'Airwaves OS first boot',
-    desc: 'Set a hostname, Wi-Fi, time zone, SSH keys and update channel before your receiver boots. Other images skip this step.',
+    desc: 'Save a profile with a hostname, network name, time zone, public SSH keys and update channel. Flasher leaves passwords out and reads back the settings it writes.',
     signal: 'airwaves-install.json',
   },
   {
     n: '05',
-    name: 'Native desktop app',
-    desc: 'Built with Tauri, Rust, and React for macOS, Windows, and Linux, using a small privileged helper only for the device-writing path.',
-    signal: 'Tauri 2 + Rust helper',
+    name: 'Find your receiver',
+    desc: 'Once your receiver boots, search the local network and open its dashboard by hostname. Export a diagnostic report if flashing fails.',
+    signal: 'Local network discovery',
   },
   {
     n: '06',
@@ -57,14 +58,6 @@ const FEATURES = [
     desc: 'Choose an IMG, RAW or ISO from your computer. Flasher reads XZ, GZ, ZST and ZIP files directly. A ZIP must contain a single disk image.',
     signal: 'Optional file SHA-256',
   },
-];
-
-const STEPS = [
-  ['Choose a source', 'Select Airwaves OS releases to find an image by board. Choose Custom image for a local file, even when you’re offline.'],
-  ['Check the image', 'For Airwaves OS, start with stable and choose your exact board. The Rpi4b build supports Pi 3 and 4 only. For a local file, paste the publisher’s SHA-256 if available.'],
-  ['Check the drive', 'Back up your files. Flashing erases the entire target. Check the name and capacity of the SD card or USB drive.'],
-  ['Set up first boot', 'Set up Wi-Fi and SSH for Airwaves OS, or review your custom image. Keep Airwaves OS settings off for other operating systems.'],
-  ['Write and verify', 'Keep verification on. After read-back, eject the drive and follow the boot instructions for your image.'],
 ];
 
 const RESOURCES = [
@@ -78,7 +71,7 @@ const RESOURCES = [
   {
     platform: 'Airwaves OS images',
     kind: 'SD card or USB',
-    detail: 'Look for a matching .img.xz and .sha256 under Assets. Some releases contain only updates.',
+    detail: 'Look for the matching .img.xz, SHA256SUMS and SHA256SUMS.minisig in the release assets.',
     href: AIRWAVES_OS,
     action: 'Browse images',
   },
@@ -111,6 +104,7 @@ const LINKS = [
 
 export default function Home() {
   useReveal();
+  const [guide, setGuide] = useState(guides[0]);
   const [packages, setPackages] = useState([]);
   const [status, setStatus] = useState('Check GitHub for published installers or follow the manual installation guide.');
 
@@ -266,11 +260,20 @@ export default function Home() {
             <div className="workflow__copy" data-reveal>
               <p className="section__ch mono">Workflow</p>
               <h2 className="section__title">
-                Five steps to a verified drive.
+                What would you like to do?
               </h2>
               <p className="section__lede">
-                Keep the original file on your computer. Flasher checks the image and writes it directly to your chosen drive.
+                Select a task to see the steps in Flasher. The manual guide covers installation with another image writer.
               </p>
+              <div className="workflow__choices" role="group" aria-label="Installation task">
+                {guides.map(item => (
+                  <button key={item.label} type="button" aria-controls="task-steps"
+                    aria-pressed={item === guide} onClick={() => setGuide(item)}>
+                    {item.label}
+                  </button>
+                ))}
+              </div>
+              <h3 aria-live="polite">{guide.title}</h3>
               <a
                 className="btn btn--primary"
                 href={GUIDE}
@@ -282,9 +285,9 @@ export default function Home() {
               </a>
             </div>
 
-            <ol className="workflow__steps">
-              {STEPS.map(([title, desc], i) => (
-                <li key={title} data-reveal style={{ '--d': `${i * 70}ms` }}>
+            <ol className="workflow__steps" aria-label={guide.title} id="task-steps">
+              {guide.steps.map(([title, desc], i) => (
+                <li key={title}>
                   <span className="workflow__num mono">Step {i + 1}</span>
                   <h3>{title}</h3>
                   <p>{desc}</p>
@@ -322,10 +325,22 @@ export default function Home() {
               ))}
             </div>
 
+            {packages.some(item => item.checksum) && (
+              <details className="checksums">
+                <summary>Check an installer’s SHA-256</summary>
+                <p>Compare your downloaded file with the digest GitHub reports for that exact installer. Stop if they differ.</p>
+                <dl>{packages.filter(item => item.checksum).map(item => (
+                  <div key={item.href}>
+                    <dt>{item.detail}</dt>
+                    <dd><code>{item.checksum}</code></dd>
+                  </div>
+                ))}</dl>
+              </details>
+            )}
             <aside className="download__note" data-reveal>
               <div>
                 <span className="download__noteLabel mono">Flasher releases</span>
-                <p>Find desktop release notes and check for new builds on GitHub.</p>
+                <p>See published builds on GitHub. In Flasher, use Settings to check for desktop updates.</p>
               </div>
               <a
                 className="btn btn--ghost"
@@ -348,10 +363,7 @@ export default function Home() {
                 Built by the Airwaves OS and Airframes team.
               </h2>
               <p>
-                Airwaves Flasher is open-source, just like Airwaves OS. It is part
-                of the Airwaves OS install path: open tooling for getting
-                radio-focused operating system images onto real hardware with less
-                terminal ceremony.
+                Flasher and Airwaves OS are open source. Explore the code, check release notes or report a problem on GitHub.
               </p>
             </div>
 

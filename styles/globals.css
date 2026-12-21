@@ -639,7 +639,7 @@ html[data-theme='light'] .nav__theme .icon-moon {
 }
 
 .preview--compact .preview__media {
-  aspect-ratio: 2240 / 1640;
+  aspect-ratio: 2240 / 1560;
 }
 
 .preview__media img {
@@ -1081,7 +1081,7 @@ html[data-theme='light'] .nav__theme .icon-moon {
   }
 
   .preview__tabs {
-    grid-template-columns: repeat(4, minmax(70px, 1fr));
+    grid-template-columns: repeat(3, minmax(70px, 1fr));
   }
 
   .download__note {
@@ -1241,3 +1241,42 @@ html[data-theme='light'] .nav__theme .icon-moon {
     transition-duration: 0.001ms !important;
   }
 }
+
+.workflow__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .55rem;
+  margin: 1.4rem 0;
+}
+.workflow__choices button {
+  color: var(--cream-dim);
+  background: var(--panel);
+  padding: .8rem .4rem;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+.workflow__choices button:hover, .workflow__choices button[aria-pressed="true"] {
+  border-color: var(--amber);
+  color: var(--amber-bright);
+  background: var(--wash);
+}
+.workflow__choices button:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+@media (max-height: 720px) {
+  .workflow__copy { position: static; }
+}
+
+.checksums {
+  margin-top: 1.5rem;
+  padding-block: 1rem;
+  border-block: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+.checksums summary { color: var(--amber-bright); cursor: pointer; }
+.checksums p, .checksums dt { margin-top: 1rem; }
+.checksums dd { color: var(--cream-dim); margin: .3rem 0; user-select: all; }

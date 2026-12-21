@@ -14,6 +14,16 @@ const SCREENS = [
     },
   },
   {
+    id: 'custom',
+    label: 'Custom',
+    title: 'Check a file on your computer',
+    note: 'Enter the SHA-256 from the publisher for the exact file you picked.',
+    img: {
+      dark: '/screenshots/custom-image.png',
+      light: '/screenshots/light/custom-image.png',
+    },
+  },
+  {
     id: 'storage',
     label: 'Storage',
     title: 'Choose removable media safely',
@@ -41,6 +51,16 @@ const SCREENS = [
     img: {
       dark: '/screenshots/writing.png',
       light: '/screenshots/light/writing.png',
+    },
+  },
+  {
+    id: 'done',
+    label: 'Boot',
+    title: 'Find the receiver after first boot',
+    note: 'Check the hostname before you open the dashboard on your network.',
+    img: {
+      dark: '/screenshots/done.png',
+      light: '/screenshots/light/done.png',
     },
   },
 ];
@@ -108,13 +128,12 @@ export default function ProductPreview({ compact = false }) {
               Dark
             </button>
           </div>
-          <div className="preview__tabs" role="tablist" aria-label="Product preview screens">
+          <div className="preview__tabs" role="group" aria-label="Product preview screens">
             {SCREENS.map((item, i) => (
               <button
                 key={item.id}
                 type="button"
-                role="tab"
-                aria-selected={i === active}
+                aria-pressed={i === active}
                 className={i === active ? 'is-active' : undefined}
                 onClick={() => select(i)}
               >
