@@ -111,7 +111,7 @@ Most page content is data-driven inside `pages/index.js`:
 - `RESOURCES` supplies the always-visible guide, OS images and source cards.
 - `LINKS` controls the source/resource links.
 
-The static page checks public release metadata in the browser. Only uploaded desktop packages from the selected stable release are shown. When GitHub is unavailable or no release exists, the installation guide, board images, source and release index remain available. Run `node --test tests/releases.test.mjs` to check filtering.
+The static page checks public release metadata in the browser. Only uploaded desktop packages from the selected stable release are shown. When GitHub is unavailable or no release exists, the installation guide, board images, source and release index remain available. The production build runs the installer checks. Use `npm test` to run them independently.
 
 Update screenshots in `public/screenshots/` and `public/screenshots/light/`, then
 keep the filenames aligned with `components/ProductPreview.js`. The preview

@@ -6,7 +6,7 @@ import SiteFooter from '../components/SiteFooter';
 import ProductPreview from '../components/ProductPreview';
 import { event } from '../lib/gtag';
 import { useReveal } from '../lib/useFx';
-import { installers, RELEASE_API, RELEASES, SOURCE } from '../lib/releases.mjs';
+import { latestInstallers, RELEASES, SOURCE } from '../lib/releases.mjs';
 
 const AIRWAVES_OS = 'https://github.com/airframesio/airwaves-os/releases';
 const GUIDE = 'https://docs.airframes.io/docs/aros/download/';
@@ -120,9 +120,7 @@ export default function Home() {
     let active = true;
     async function checkReleases() {
       try {
-        const response = await fetch(RELEASE_API, { signal: controller.signal });
-        if (!response.ok) throw new Error('Release lookup failed');
-        const available = installers(await response.json());
+        const available = await latestInstallers(controller.signal);
         if (!active) return;
         setPackages(available);
         setStatus(available.length
