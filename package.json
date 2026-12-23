@@ -6,7 +6,11 @@
     "dev": "next dev",
     "test": "node --test tests/releases.test.mjs",
     "build": "npm test && next build",
-    "start": "next start"
+    "start": "next start",
+    "prebuild": "node scripts/discovery.mjs",
+    "predev": "node scripts/discovery.mjs",
+    "postbuild": "node scripts/discovery.mjs --verify",
+    "discovery:verify": "node scripts/discovery.mjs --verify"
   },
   "dependencies": {
     "next": "16.5.3",
@@ -14,6 +18,7 @@
     "react-dom": "18.2.0"
   },
   "devDependencies": {
-    "serve": "14.2.8"
+    "serve": "14.2.8",
+    "@resvg/resvg-js": "2.6.2"
   }
 }

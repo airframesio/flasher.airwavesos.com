@@ -1,0 +1,63 @@
+{
+  "name": "Airwaves Flasher",
+  "origin": "https://flasher.airwavesos.com",
+  "trailingSlash": false,
+  "accent": "#f2a852",
+  "icon": "airwaves.png",
+  "productType": "SoftwareApplication",
+  "operatingSystem": "macOS, Windows, Linux",
+  "source": "https://github.com/airframesio/airwaves-flasher",
+  "pages": {
+    "/": {
+      "title": "Airwaves Flasher — write and verify SD cards and USB drives",
+      "headline": "Flash, verify, boot",
+      "description": "Airwaves Flasher is an open-source desktop application for writing published Airwaves OS images or trusted local IMG, RAW and ISO files, verifying media and preparing first boot.",
+      "deck": "Desktop image writer",
+      "kind": "Product",
+      "visual": "screenshots/choose-image.png"
+    },
+    "/guides": {
+      "title": "Airwaves Flasher guides | Airwaves Flasher",
+      "headline": "Airwaves Flasher guides",
+      "description": "Learn how to choose an Airwaves OS release, write local image files, verify media, and prepare first boot.",
+      "deck": "Image writing and first boot",
+      "kind": "Guide"
+    },
+    "/guides/flash-airwaves-os": {
+      "title": "Flash an Airwaves OS image | Airwaves Flasher",
+      "headline": "Flash an Airwaves OS image",
+      "description": "Choose a published board image, select removable media, verify the write, and prepare a headless first boot.",
+      "deck": "Image writing and first boot",
+      "kind": "Guide",
+      "parent": "/guides",
+      "visual": "screenshots/choose-image.png"
+    },
+    "/guides/local-image-and-live-usb": {
+      "title": "Write local IMG, RAW or ISO files | Airwaves Flasher",
+      "headline": "Write local IMG, RAW or ISO files",
+      "description": "Use Airwaves Flasher with a trusted local operating-system or recovery image, including compressed files.",
+      "deck": "Image writing and first boot",
+      "kind": "Guide",
+      "parent": "/guides",
+      "visual": "screenshots/custom-image.png"
+    },
+    "/guides/verification-and-safety": {
+      "title": "Image verification and drive safety | Airwaves Flasher",
+      "headline": "Image verification and drive safety",
+      "description": "Understand preflight image checks, target selection and read-back verification in Airwaves Flasher.",
+      "deck": "Image writing and first boot",
+      "kind": "Guide",
+      "parent": "/guides",
+      "visual": "screenshots/writing.png"
+    },
+    "/guides/headless-first-boot": {
+      "title": "Configure Airwaves OS first boot | Airwaves Flasher",
+      "headline": "Configure Airwaves OS first boot",
+      "description": "Prepare hostname, Wi-Fi, time zone and SSH keys before starting an Airwaves OS station.",
+      "deck": "Image writing and first boot",
+      "kind": "Guide",
+      "parent": "/guides",
+      "visual": "screenshots/customize.png"
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "index": {
+    "title": "Airwaves Flasher guides",
+    "description": "Learn how to choose an Airwaves OS release, write local image files, verify media, and prepare first boot.",
+    "sections": []
+  },
+  "flash-airwaves-os": {
+    "title": "Flash an Airwaves OS image",
+    "description": "Choose a published board image, select removable media, verify the write, and prepare a headless first boot.",
+    "sections": [
+      {
+        "question": "How do I install Airwaves Flasher?",
+        "answer": "Download the available installer for your desktop platform from the latest published release. Select the package matching your operating system and architecture; prerelease assets may have different availability.",
+        "links": [
+          [
+            "Latest published Flasher release",
+            "https://github.com/airframesio/airwaves-flasher/releases/latest"
+          ]
+        ]
+      },
+      {
+        "question": "How do I burn an Airwaves OS image to an SD card?",
+        "answer": "Choose the board, channel and image in the catalog. Insert the intended SD card or USB drive and check its identity and capacity. Flashing replaces the target contents, so back up anything you want to keep. Choose verification and wait until the app reports completion before removing media.",
+        "links": [
+          [
+            "Airwaves OS supported hardware",
+            "https://airwavesos.com/guides/hardware"
+          ],
+          [
+            "Flasher workflow",
+            "/#workflow"
+          ]
+        ]
+      },
+      {
+        "question": "What if my board has no published image?",
+        "answer": "A board listed in the Armbian picker is not necessarily a supported Airwaves OS release target. Select a published compatible image, or a trusted local image specifically built for that board.",
+        "links": [
+          [
+            "Airwaves OS releases",
+            "https://github.com/airframesio/airwaves-os/releases"
+          ]
+        ]
+      }
+    ]
+  },
+  "local-image-and-live-usb": {
+    "title": "Write local IMG, RAW or ISO files",
+    "description": "Use Airwaves Flasher with a trusted local operating-system or recovery image, including compressed files.",
+    "sections": [
+      {
+        "question": "Can Airwaves Flasher write an image without the catalog?",
+        "answer": "Yes. Choose a local IMG, RAW or ISO file, including supported XZ, gzip, Zstandard and single-image ZIP archives. This path does not require a board selection, account or catalog access. Use the publisher’s checksum if available.",
+        "links": [
+          [
+            "Flasher documentation",
+            "https://github.com/airframesio/airwaves-flasher#what-it-does"
+          ]
+        ]
+      },
+      {
+        "question": "Can I make a live USB or recovery drive?",
+        "answer": "Use a trusted bootable image suitable for the intended device and verify the write. Writing the media replaces its previous contents. The verification proves the written bytes match the image, not that the image is safe, bootable or compatible with a particular computer.",
+        "links": [
+          [
+            "Airwaves Flasher downloads",
+            "/#download"
+          ]
+        ]
+      },
+      {
+        "question": "Should I enable Airwaves OS customization for other images?",
+        "answer": "No. Enable the Airwaves OS image option only for a trusted Airwaves OS build. Other local images bypass AWCFG provisioning.",
+        "links": [
+          [
+            "Manual installation guide",
+            "https://docs.airframes.io/docs/aros/download/"
+          ]
+        ]
+      }
+    ]
+  },
+  "verification-and-safety": {
+    "title": "Image verification and drive safety",
+    "description": "Understand preflight image checks, target selection and read-back verification in Airwaves Flasher.",
+    "sections": [
+      {
+        "question": "How does the flasher verify an image?",
+        "answer": "The app checks the catalog or supplied SHA-256 where available. Its preflight streams and checks the image before erasing, including expanded size and alignment. The writer flushes the raw device and verifies the written image by reading it back.",
+        "links": [
+          [
+            "Flasher source and architecture",
+            "https://github.com/airframesio/airwaves-flasher"
+          ]
+        ]
+      },
+      {
+        "question": "How does the app avoid writing to system drives?",
+        "answer": "The interface lists removable targets and hides normal internal system disks. The elevated writer independently revalidates target identity. These guardrails are not a substitute for checking the intended device yourself; flashing is destructive.",
+        "links": [
+          [
+            "Flasher workflow",
+            "/#workflow"
+          ]
+        ]
+      },
+      {
+        "question": "Does a successful checksum guarantee the new system will boot?",
+        "answer": "No. A matching checksum establishes image or write integrity, not hardware compatibility, publisher trust or bootability. Confirm the exact board image and consult the device-specific boot instructions.",
+        "links": [
+          [
+            "Airwaves OS official installation documentation",
+            "https://github.com/airframesio/airwaves-os/blob/main/docs/GETTING_STARTED.md"
+          ]
+        ]
+      }
+    ]
+  },
+  "headless-first-boot": {
+    "title": "Configure Airwaves OS first boot",
+    "description": "Prepare hostname, Wi-Fi, time zone and SSH keys before starting an Airwaves OS station.",
+    "sections": [
+      {
+        "question": "What can I configure before boot?",
+        "answer": "For a trusted Airwaves OS image, Flasher writes first-boot settings to the AWCFG partition. Available settings include hostname, Wi-Fi, time zone, update channel and SSH public keys. Do not include sensitive credentials in shared image files or screenshots.",
+        "links": [
+          [
+            "Airwaves Flasher source",
+            "https://github.com/airframesio/airwaves-flasher"
+          ]
+        ]
+      },
+      {
+        "question": "Where is receiver identity configured?",
+        "answer": "Operator, location and network feeds are configured in the device web dashboard after boot. Airwaves Flasher prepares system settings rather than creating or publishing station identities.",
+        "links": [
+          [
+            "Airwaves OS getting started",
+            "https://github.com/airframesio/airwaves-os/blob/main/docs/GETTING_STARTED.md"
+          ]
+        ]
+      },
+      {
+        "question": "What if first-boot setup fails?",
+        "answer": "Confirm the selected image is an Airwaves OS build supporting AWCFG. Check the hostname, Wi-Fi configuration, and device network discovery. Follow the Airwaves OS troubleshooting guide before reflashing.",
+        "links": [
+          [
+            "Troubleshooting",
+            "https://github.com/airframesio/airwaves-os/blob/main/docs/TROUBLESHOOTING.md"
+          ]
+        ]
+      }
+    ]
+  }
+}

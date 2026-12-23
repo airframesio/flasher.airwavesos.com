@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Image from 'next/image';
 import { event } from '../lib/gtag';
 
@@ -19,15 +20,16 @@ export default function SiteFooter() {
 
         <nav className="footer__col" aria-label="Product">
           <h4 className="mono">Product</h4>
-          <a href="#preview" onClick={track('preview')}>Preview</a>
-          <a href="#features" onClick={track('features')}>Features</a>
-          <a href="#workflow" onClick={track('workflow')}>Workflow</a>
-          <a href="#download" onClick={track('download')}>Install</a>
+          <a href="/#preview" onClick={track('preview')}>Preview</a>
+          <a href="/#features" onClick={track('features')}>Features</a>
+          <a href="/#workflow" onClick={track('workflow')}>Workflow</a>
+          <a href="/#download" onClick={track('download')}>Install</a>
         </nav>
 
         <nav className="footer__col" aria-label="Resources">
           <h4 className="mono">Resources</h4>
-          <a href="https://www.airwavesos.com" target="_blank" rel="noopener noreferrer" onClick={track('airwaves_os', 'outbound_link')}>Airwaves OS</a>
+          <Link href="/guides">Practical guides</Link>
+          <a href="https://airwavesos.com" target="_blank" rel="noopener noreferrer" onClick={track('airwaves_os', 'outbound_link')}>Airwaves OS</a>
           <a href="https://github.com/airframesio/airwaves-flasher/releases" target="_blank" rel="noopener noreferrer" onClick={track('releases', 'outbound_link')}>Releases</a>
           <a href="https://github.com/airframesio/airwaves-flasher" target="_blank" rel="noopener noreferrer" onClick={track('source', 'outbound_link')}>Source</a>
           <a href="https://github.com/airframesio/airwaves-os/releases" target="_blank" rel="noopener noreferrer" onClick={track('airwaves_os_repo', 'outbound_link')}>OS images</a>

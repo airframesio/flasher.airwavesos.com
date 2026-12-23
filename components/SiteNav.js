@@ -10,6 +10,7 @@ const LINKS = [
   ['#workflow', 'Workflow'],
   ['#download', 'Install'],
   ['#source', 'Source'],
+  ['/guides', 'Guides'],
 ];
 
 const SPY_IDS = ['preview', 'features', 'workflow', 'download', 'source'];
@@ -108,7 +109,7 @@ export default function SiteNav() {
           {LINKS.map(([href, label]) => (
             <a
               key={href}
-              href={href}
+              href={href.startsWith('#') ? '/'+href : href}
               className={href === `#${active}` ? 'is-active' : undefined}
               onClick={() => nav(label.toLowerCase())}
             >
@@ -128,7 +129,7 @@ export default function SiteNav() {
           >
             <ThemeIcon />
           </button>
-          <a className="btn btn--small" href="#download" onClick={() => nav('download_cta')}>
+          <a className="btn btn--small" href="/#download" onClick={() => nav('download_cta')}>
             Install
           </a>
         </div>
@@ -150,7 +151,7 @@ export default function SiteNav() {
           {LINKS.map(([href, label], i) => (
             <a
               key={href}
-              href={href}
+              href={href.startsWith('#') ? '/'+href : href}
               className="menu__link"
               style={{ '--d': `${i * 60}ms` }}
               onClick={() => nav(label.toLowerCase())}

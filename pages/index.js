@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import Head from 'next/head';
 import Image from 'next/image';
 import SiteNav from '../components/SiteNav';
 import SiteFooter from '../components/SiteFooter';
@@ -11,8 +10,6 @@ import { latestInstallers, RELEASES, SOURCE } from '../lib/releases.mjs';
 
 const AIRWAVES_OS = 'https://github.com/airframesio/airwaves-os/releases';
 const GUIDE = 'https://docs.airframes.io/docs/aros/download/';
-const SITE_URL = 'https://flasher.airwavesos.com';
-const SOCIAL_IMAGE = `${SITE_URL}/airwaves-flasher-social.png`;
 
 const STATS = [
   ['Images', 'Airwaves OS releases and local files'],
@@ -139,31 +136,6 @@ export default function Home() {
 
   return (
     <>
-      <Head>
-        <title>Airwaves Flasher - Get Airwaves OS onto your device</title>
-        <meta
-          name="description"
-          content="Write an Airwaves OS release or a local IMG, RAW or ISO to an SD card or USB drive. Check the image, verify the write and configure Airwaves OS first boot."
-        />
-        <meta property="og:title" content="Airwaves Flasher" />
-        <meta
-          property="og:description"
-          content="Open-source like Airwaves OS. Flash Airwaves OS to SD cards and USB drives with image catalogs, verification, and first-boot configuration."
-        />
-        <meta property="og:url" content={SITE_URL} />
-        <meta property="og:type" content="website" />
-        <meta property="og:image" content={SOCIAL_IMAGE} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Airwaves Flasher" />
-        <meta
-          name="twitter:description"
-          content="Open-source desktop app for flashing, verifying, and first-boot configuring Airwaves OS media."
-        />
-        <meta name="twitter:image" content={SOCIAL_IMAGE} />
-      </Head>
-
       <SiteNav />
 
       <main id="top">
