@@ -114,8 +114,11 @@ export default function Home() {
         const available = await latestInstallers(controller.signal);
         if (!active) return;
         setPackages(available);
+        const windowsNote = available.some(item => item.platform === 'Windows')
+          ? ' The Windows installer isn’t code-signed yet, so Windows may ask you to confirm before it runs.'
+          : '';
         setStatus(available.length
-          ? 'Choose the installer for the computer you’re using to write the card. If your platform is missing, follow the manual guide below.'
+          ? 'Choose the installer for the computer you’re using to write the card. If your platform is missing, follow the manual guide below.' + windowsNote
           : 'No stable desktop installers are available yet. You can install Airwaves OS today with the manual guide below.');
       } catch {
         if (active) setStatus('Couldn’t check for installers. Open GitHub releases to check directly, or use the manual guide below.');
